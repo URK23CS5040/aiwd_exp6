@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        input {
+            display: block;
+            margin-bottom: 10px;
+            padding: 5px;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Event Registration Form</h2>
+
+<form id="registrationForm">
+
+    Participant Name:
+    <input type="text" id="name">
+
+    Email:
+    <input type="text" id="email">
+
+    Event Name:
+    <input type="text" id="eventName" readonly>
+
+    Mobile Number:
+    <input type="text" id="mobile">
+
+    <button type="button" id="submitBtn">Submit</button>
+    <button type="button" id="resetBtn">Reset</button>
+
+    <p id="message"></p>
+
+</form>
+
+<script>
+$(document).ready(function(){
+
+    // Get event name from URL
+    const params = new URLSearchParams(window.location.search);
+    const eventName = params.get("event");
+
+    if(eventName){
+        $("#eventName").val(eventName);
+    }
+
+    $("#submitBtn").click(function(){
+
+        var name = $("#name").val().trim();
+        var email = $("#email").val().trim();
+        var event = $("#eventName").val().trim();
+        var mobile = $("#mobile").val().trim();
+
+        var isValid = true;
+
+        $("input").css("border", "1px solid black");
+        $("#message").text("");
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var mobilePattern = /^[0-9]{10,}$/;
+
+        if(name === ""){
+            $("#name").css("border", "2px solid red");
+            $("#message").text("Name cannot be empty").css("color", "red");
+            isValid = false;
+        }
+        else if(email === "" || !emailPattern.test(email)){
+            $("#email").css("border", "2px solid red");
+            $("#message").text("Enter a valid Email").css("color", "red");
+            isValid = false;
+        }
+        else if(event === ""){
+            $("#eventName").css("border", "2px solid red");
+            $("#message").text("Event Name missing").css("color", "red");
+            isValid = false;
+        }
+        else if(mobile === "" || !mobilePattern.test(mobile)){
+            $("#mobile").css("border", "2px solid red");
+            $("#message").text("Mobile number must contain at least 10 digits").css("color", "red");
+            isValid = false;
+        }
+
+        if(isValid){
+            $("#message")
+                .text("Registration Successful for " + name)
+                .css("color", "green");
+
+            $("#submitBtn")
+                .prop("disabled", true)
+                .text("Registered");
+        }
+
+    });
+
+    $("#resetBtn").click(function(){
+
+        $("#registrationForm")[0].reset();
+        $("#message").text("");
+        $("input").css("border", "1px solid black");
+
+        $("#submitBtn")
+            .prop("disabled", false)
+            .text("Submit");
+    });
+
+});
+</script>
+
+</body>
+</html>
