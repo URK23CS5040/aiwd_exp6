@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Management System</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .event {
+            border: 1px solid black;
+            padding: 15px;
+            margin: 15px;
+            background-color: white;
+        }
+
+        .details {
+            display: none;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Upcoming Events</h2>
+
+<div class="event">
+    <h3>Tech Conference 2026</h3>
+    <p>Date: March 15, 2026</p>
+    <button class="toggleBtn">Show Details</button>
+
+    <div class="details">
+        <p>Venue: Main Auditorium</p>
+        <p>Speaker: Industry Experts</p>
+        <button class="registerBtn">Register</button>
+    </div>
+</div>
+
+<div class="event">
+    <h3>AI Workshop</h3>
+    <p>Date: April 10, 2026</p>
+    <button class="toggleBtn">Show Details</button>
+
+    <div class="details">
+        <p>Venue: Lab 2</p>
+        <p>Hands-on AI Training</p>
+        <button class="registerBtn">Register</button>
+    </div>
+</div>
+
+<div class="event">
+    <h3>Music Fest</h3>
+    <p>Date: May 05, 2026</p>
+    <button class="toggleBtn">Show Details</button>
+
+    <div class="details">
+        <p>Venue: Open Ground</p>
+        <p>Live Bands Performance</p>
+        <button class="registerBtn">Register</button>
+    </div>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    $(".toggleBtn").click(function(){
+
+        var eventDiv = $(this).parent();
+        var details = eventDiv.find(".details");
+        var title = eventDiv.find("h3").text();
+
+        details.slideToggle();
+
+        if($(this).text() == "Show Details"){
+            $(this).text("Hide Details");
+        } else {
+            $(this).text("Show Details");
+        }
+
+        $(".event").css("background-color", "white");
+        eventDiv.css("background-color", "#d9f2ff");
+
+        $(".event h3").css("color", "black");
+        eventDiv.find("h3").css("color", "blue");
+
+        alert("Selected Event: " + title);
+    });
+
+    $(".registerBtn").click(function(){
+
+        var eventTitle = $(this).closest(".event").find("h3").text();
+
+        window.location.href = "register.html?event=" + encodeURIComponent(eventTitle);
+    });
+
+});
+</script>
+
+</body>
+</html>
